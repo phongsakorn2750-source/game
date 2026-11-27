@@ -1,22 +1,19 @@
 <!doctype html>
-<html lang="en">
+<html lang="th">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Potato Panic Deluxe</title>
+  <title>ตำนานมันฝรั่งแห่งอาณาจักรแฟนตาซี</title>
   <style>
     :root {
-      --bg1: #ffef9e;
-      --bg2: #ffd0db;
-      --bg3: #d9f7ff;
+      --bg1: #241746;
+      --bg2: #633d83;
+      --bg3: #f5c9d9;
       --card: #fffdf5;
       --ink: #2f1d3a;
       --grass: #9ae6b4;
       --pink: #ff6d8a;
-      --blue: #5bc0ff;
-      --purple: #8b5cf6;
       --yellow: #ffd166;
-      --green: #6ee7b7;
       --shadow: #2f1d3a;
     }
 
@@ -27,20 +24,16 @@
       min-height: 100%;
       font-family: "Comic Sans MS", "Trebuchet MS", sans-serif;
       background:
-        radial-gradient(circle at 20% 20%, rgba(255,255,255,0.8), transparent 20%),
+        radial-gradient(circle at 20% 20%, rgba(255,255,255,0.28), transparent 20%),
         linear-gradient(180deg, var(--bg1), var(--bg2) 38%, var(--bg3));
       color: var(--ink);
     }
 
-    body {
-      display: grid;
-      place-items: center;
-      padding: 20px;
-    }
+    body { display: grid; place-items: center; padding: 20px; }
 
     .game {
       width: min(760px, 100%);
-      background: rgba(255, 255, 255, 0.6);
+      background: rgba(255, 255, 255, 0.78);
       border: 5px solid var(--shadow);
       border-radius: 34px;
       box-shadow: 12px 12px 0 var(--shadow);
@@ -49,8 +42,7 @@
       overflow: hidden;
     }
 
-    .game::before,
-    .game::after {
+    .game::before, .game::after {
       content: "";
       position: absolute;
       width: 160px;
@@ -59,22 +51,17 @@
       background: rgba(255,255,255,0.4);
       z-index: 0;
     }
-
     .game::before { top: -42px; left: -48px; }
     .game::after { right: -40px; bottom: -44px; }
-
-    .inner {
-      position: relative;
-      z-index: 1;
-    }
+    .inner { position: relative; z-index: 1; }
 
     h1 {
       margin: 0;
       text-align: center;
-      font-size: clamp(2.2rem, 7vw, 4.7rem);
-      line-height: 0.9;
-      letter-spacing: 0.04em;
-      transform: rotate(-3deg);
+      font-size: clamp(2rem, 7vw, 4.2rem);
+      line-height: 0.98;
+      letter-spacing: 0.02em;
+      transform: rotate(-2deg);
       text-shadow: 4px 4px 0 var(--yellow);
     }
 
@@ -86,6 +73,24 @@
       color: #4f355a;
     }
 
+    .story {
+      display: grid;
+      grid-template-columns: 90px 1fr;
+      gap: 14px;
+      align-items: center;
+      min-height: 120px;
+      margin: 0 auto 18px;
+      padding: 16px;
+      background: #fff8df;
+      border: 3px solid var(--shadow);
+      border-radius: 20px;
+      box-shadow: 5px 5px 0 rgba(47,29,58,0.2);
+    }
+    .story[hidden] { display: none; }
+    .portrait { font-size: 4rem; text-align: center; filter: drop-shadow(2px 3px 0 rgba(47,29,58,.2)); }
+    .story-copy { font-weight: 700; line-height: 1.5; }
+    .speaker { display: block; color: #7542a5; font-size: .88rem; margin-bottom: 4px; }
+
     .stats {
       display: flex;
       justify-content: center;
@@ -93,7 +98,6 @@
       flex-wrap: wrap;
       margin-bottom: 18px;
     }
-
     .stat {
       min-width: 120px;
       padding: 10px 14px;
@@ -104,233 +108,173 @@
       font-weight: 800;
       box-shadow: 4px 4px 0 rgba(47,29,58,0.14);
     }
-
-    .stat .label {
-      display: block;
-      font-size: 0.75rem;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      opacity: 0.8;
-    }
-
-    .stat .value {
-      display: block;
-      font-size: clamp(1.4rem, 3vw, 2.1rem);
-      margin-top: 5px;
-    }
+    .stat .label { display: block; font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; opacity: .8; }
+    .stat .value { display: block; font-size: clamp(1.4rem, 3vw, 2.1rem); margin-top: 5px; }
 
     .arena {
       position: relative;
       height: 340px;
-      background:
-        linear-gradient(to bottom, #d8f5ff 0%, #d8f5ff 65%, var(--grass) 65%, var(--grass) 100%);
+      background: linear-gradient(to bottom, #d8f5ff 0%, #d8f5ff 65%, var(--grass) 65%, var(--grass) 100%);
       border: 4px dashed var(--shadow);
       border-radius: 24px;
       overflow: hidden;
       box-shadow: inset 0 -12px 0 rgba(0,0,0,0.08);
     }
+    .sun { position: absolute; top: 22px; right: 28px; width: 62px; height: 62px; border-radius: 50%; background: #ffe66d; border: 4px solid var(--shadow); }
+    .cloud { position: absolute; width: 110px; height: 36px; border-radius: 999px; background: rgba(255,255,255,.8); border: 3px solid var(--shadow); top: 24px; left: 22px; opacity: .8; }
+    .cloud::before, .cloud::after { content: ""; position: absolute; background: rgba(255,255,255,.8); border: 3px solid var(--shadow); border-radius: 50%; }
+    .cloud::before { width: 36px; height: 36px; left: 16px; top: -18px; }
+    .cloud::after { width: 48px; height: 48px; right: 20px; top: -24px; }
+    .cloud.two { left: auto; right: 120px; top: 70px; transform: scale(.9); }
 
-    .sun {
-      position: absolute;
-      top: 22px;
-      right: 28px;
-      width: 62px;
-      height: 62px;
-      border-radius: 50%;
-      background: #ffe66d;
-      border: 4px solid var(--shadow);
-    }
-
-    .cloud {
-      position: absolute;
-      width: 110px;
-      height: 36px;
-      border-radius: 999px;
-      background: rgba(255,255,255,0.8);
-      border: 3px solid var(--shadow);
-      top: 24px;
-      left: 22px;
-      opacity: 0.8;
-    }
-
-    .cloud::before, .cloud::after {
-      content: "";
-      position: absolute;
-      background: rgba(255,255,255,0.8);
-      border: 3px solid var(--shadow);
-      border-radius: 50%;
-    }
-
-    .cloud::before {
-      width: 36px;
-      height: 36px;
-      left: 16px;
-      top: -18px;
-    }
-
-    .cloud::after {
-      width: 48px;
-      height: 48px;
-      right: 20px;
-      top: -24px;
-    }
-
-    .cloud.two {
-      left: auto;
-      right: 120px;
-      top: 70px;
-      transform: scale(0.9);
-    }
-
-    .potato {
+    .target {
       position: absolute;
       display: none;
       width: 90px;
       height: 90px;
+      padding: 0;
       border: 0;
       background: transparent;
       font-size: 4.2rem;
       line-height: 1;
       cursor: pointer;
       user-select: none;
-      filter: drop-shadow(4px 5px 0 rgba(80,44,24,0.85));
-      transition: transform 0.08s ease;
-      animation: wobble 0.38s ease-in-out infinite alternate;
+      filter: drop-shadow(4px 5px 0 rgba(80,44,24,.65));
+      animation: wobble .38s ease-in-out infinite alternate;
+      z-index: 2;
     }
+    .target.visible { display: block; }
+    .target:active { transform: scale(.88); }
+    .target.bonked { animation: pop .22s ease forwards; }
+    .thief { font-size: 3.8rem; filter: drop-shadow(3px 4px 0 rgba(47,29,58,.55)); }
 
-    .potato.visible { display: block; }
-    .potato:active { transform: scale(0.88); }
-
-    .potato.bonked {
-      animation: pop 0.22s ease forwards;
+    .princess {
+      display: none;
+      position: absolute;
+      z-index: 1;
+      bottom: 12px;
+      left: 12px;
+      width: 94px;
+      text-align: center;
+      font-size: 3.8rem;
+      line-height: 1;
+      filter: drop-shadow(3px 4px 0 rgba(47,29,58,.25));
     }
+    .princess.visible { display: block; }
+    .princess.dancing { animation: dance .48s ease-in-out infinite alternate; }
+    .princess .caption { display: block; margin-top: 5px; font-size: .7rem; font-weight: 900; color: #4f285e; }
 
-    @keyframes wobble {
-      from { transform: rotate(-16deg) scale(1); }
-      to { transform: rotate(14deg) scale(1.05); }
-    }
+    @keyframes wobble { from { transform: rotate(-16deg) scale(1); } to { transform: rotate(14deg) scale(1.05); } }
+    @keyframes pop { 0% { transform: scale(1); opacity: 1; } 100% { transform: scale(1.5); opacity: 0; } }
+    @keyframes dance { from { transform: rotate(-12deg) translateY(0); } to { transform: rotate(12deg) translateY(-10px); } }
 
-    @keyframes pop {
-      0% { transform: scale(1); opacity: 1; }
-      100% { transform: scale(1.5); opacity: 0; }
-    }
-
-    .controls {
-      display: flex;
-      justify-content: center;
-      margin-top: 18px;
-    }
-
-    button.start {
+    .controls { display: flex; justify-content: center; gap: 10px; margin-top: 18px; }
+    button.action {
       border: 4px solid var(--shadow);
       background: linear-gradient(180deg, #ff7d90, #ff4f73);
       color: white;
       font: inherit;
-      font-size: 1.2rem;
+      font-size: 1.1rem;
       font-weight: 900;
-      padding: 14px 22px;
+      padding: 13px 20px;
       border-radius: 18px;
       box-shadow: 6px 6px 0 var(--shadow);
       cursor: pointer;
-      transition: transform 0.08s ease, box-shadow 0.08s ease;
+      transition: transform .08s ease, box-shadow .08s ease;
     }
+    button.action:active { transform: translate(4px,4px); box-shadow: 2px 2px 0 var(--shadow); }
+    button.action:disabled { opacity: .7; cursor: wait; }
+    #startBtn { display: none; background: linear-gradient(180deg, #9b6bff, #7044d8); }
 
-    button.start:active {
-      transform: translate(4px, 4px);
-      box-shadow: 2px 2px 0 var(--shadow);
-    }
-
-    button.start:disabled {
-      opacity: 0.7;
-      cursor: wait;
-    }
-
-    .message {
-      min-height: 1.5em;
-      margin: 16px 0 0;
-      text-align: center;
-      font-size: 1rem;
-      font-weight: 800;
-      color: #443b5e;
-    }
-
-    .hint {
-      margin-top: 8px;
-      text-align: center;
-      color: #5a3e70;
-      font-size: 0.9rem;
-      font-weight: 700;
-    }
+    .message { min-height: 1.5em; margin: 16px 0 0; text-align: center; font-size: 1rem; font-weight: 800; color: #443b5e; }
+    .hint { margin-top: 8px; text-align: center; color: #5a3e70; font-size: .9rem; font-weight: 700; }
 
     @media (max-width: 540px) {
       .game { padding: 18px 14px 16px; }
       .arena { height: 290px; }
-      .potato { width: 76px; height: 76px; font-size: 3.6rem; }
+      .target { width: 76px; height: 76px; font-size: 3.6rem; }
+      .thief { font-size: 3.3rem; }
       .stat { min-width: 100px; }
+      .story { grid-template-columns: 64px 1fr; gap: 8px; padding: 12px; }
+      .portrait { font-size: 3rem; }
+      .princess { font-size: 3.2rem; width: 76px; }
     }
   </style>
 </head>
 <body>
   <main class="game">
     <div class="inner">
-      <h1>🥔 POTATO<br />PANIC!</h1>
-      <div class="subtitle">The potato is angry. The potato is also ridiculous.</div>
+      <h1>🥔 ตำนานมันฝรั่ง<br />แห่งอาณาจักร!</h1>
+      <div class="subtitle">นิทานแฟนตาซีวุ่น ๆ ว่าด้วยผลผลิต เจ้าหญิง และตัวตุ๋นจอมขโมย</div>
 
-      <div class="stats" aria-label="Game stats">
-        <div class="stat">
-          <span class="label">Bonks</span>
-          <span class="value" id="score">0</span>
-        </div>
-        <div class="stat">
-          <span class="label">Time</span>
-          <span class="value" id="time">15</span>
-        </div>
-        <div class="stat">
-          <span class="label">Mood</span>
-          <span class="value" id="mood">OKAY</span>
-        </div>
+      <section class="story" id="story" aria-live="polite" aria-label="เนื้อเรื่อง">
+        <div class="portrait" id="portrait" aria-hidden="true">👑</div>
+        <div class="story-copy"><span class="speaker" id="speaker">พระราชาแห่งอาณาจักรสปัด</span><span id="storyText">อัศวินผู้กล้า! ถึงฤดูเก็บเกี่ยวแล้ว รีบช่วยเราเก็บมันฝรั่งก่อนที่ตัวตุ๋นจอมขโมยจะฉกผลผลิตไป!</span></div>
+      </section>
+
+      <div class="stats" aria-label="สถิติเกม">
+        <div class="stat"><span class="label">ผลผลิต</span><span class="value" id="score">0</span></div>
+        <div class="stat"><span class="label">เวลา</span><span class="value" id="time">60</span></div>
+        <div class="stat"><span class="label">กำลังใจ</span><span class="value" id="mood">พร้อม</span></div>
       </div>
 
-      <div class="arena" id="arena" aria-label="Potato arena">
+      <div class="arena" id="arena" aria-label="ลานเก็บเกี่ยวมันฝรั่ง">
         <div class="sun" aria-hidden="true"></div>
         <div class="cloud" aria-hidden="true"></div>
         <div class="cloud two" aria-hidden="true"></div>
-        <button class="potato" id="potato" type="button" aria-label="Bonk the potato">🥔</button>
+        <div class="princess" id="princess" aria-label="เจ้าหญิงกำลังเต้น"><span id="princessSprite">👸</span><span class="caption" id="princessCaption">เจ้าหญิง</span></div>
+        <button class="target potato" id="potato" type="button" aria-label="เก็บมันฝรั่ง">🥔</button>
+        <button class="target thief" id="thief" type="button" aria-label="ตัวตุ๋นจอมขโมย">🦹</button>
       </div>
 
       <div class="controls">
-        <button class="start" id="startBtn" type="button">START THE ABSURDITY</button>
+        <button class="action" id="nextBtn" type="button">อ่านต่อ ›</button>
+        <button class="action" id="startBtn" type="button">เริ่มเก็บเกี่ยว!</button>
       </div>
-
-      <div class="message" id="message" role="status">Tap the button. Bonk the potato. Save the dignity of all spuds.</div>
-      <div class="hint">You have 15 seconds. Zero skill. Full chaos.</div>
+      <div class="message" id="message" role="status">อ่านเรื่องราวให้จบ แล้วออกไปปกป้องผลผลิตกัน!</div>
+      <div class="hint">มีเวลา 60 วินาที เก็บ 🥔 ให้ได้มากที่สุด และอย่ากดโดน 🦹 เพราะเสีย 3 คะแนน!</div>
     </div>
   </main>
 
   <script>
     const arena = document.getElementById('arena');
     const potato = document.getElementById('potato');
+    const thief = document.getElementById('thief');
+    const princess = document.getElementById('princess');
+    const princessSprite = document.getElementById('princessSprite');
+    const princessCaption = document.getElementById('princessCaption');
     const message = document.getElementById('message');
     const scoreEl = document.getElementById('score');
     const timeEl = document.getElementById('time');
     const moodEl = document.getElementById('mood');
     const startBtn = document.getElementById('startBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const story = document.getElementById('story');
+    const portrait = document.getElementById('portrait');
+    const speaker = document.getElementById('speaker');
+    const storyText = document.getElementById('storyText');
 
+    const storyPages = [
+      { icon: '👑', name: 'พระราชาแห่งอาณาจักรสปัด', text: 'อัศวินผู้กล้า! ถึงฤดูเก็บเกี่ยวแล้ว รีบช่วยเราเก็บมันฝรั่งก่อนที่ตัวตุ๋นจอมขโมยจะฉกผลผลิตไป!' },
+      { icon: '👸', name: 'เจ้าหญิงลูนา', text: 'ข้าจะคอยส่งกำลังใจอยู่ข้างสนามนะ ถ้าเก็บมันฝรั่งได้ 30 หัว ข้าจะเต้นฉลองให้ดูเลย!' },
+      { icon: '🦹', name: 'เสียงจากพุ่มไม้', text: 'ฮ่า ๆ ข้าคือตัวตุ๋น! ถ้าเผลอกดโดนข้า ผลผลิตของเจ้าจะหายไป 3 คะแนน ระวังให้ดี!' },
+      { icon: '✨', name: 'ผู้บรรยาย', text: 'ภารกิจเริ่มต้นแล้ว! หากสะสมครบ 100 คะแนน เจ้าหญิงจะปรากฏตัวในชุดเจ้าสาวแสนงดงาม พร้อมงานฉลองแห่งอาณาจักร!' }
+    ];
+    let storyIndex = 0;
     let score = 0;
-    let timeLeft = 15;
+    let timeLeft = 60;
     let timer = null;
     let gameRunning = false;
     let audioCtx = null;
+    let princessDanced = false;
+    let princessBride = false;
 
     const messages = [
-      'BONK! A tiny potato legend is born.',
-      'That was deliciously rude.',
-      'The potato has entered its dramatic phase.',
-      'A perfect bonk. The spud is deeply offended.',
-      'You are now certified in potato abuse.',
-      'That hit the weak spot: the potato soul.',
-      'The crowd is silent. The crowd is imaginary.',
-      'Excellent. The potato is absolutely furious.'
+      'เก็บได้อีกหนึ่งหัว! ยุ้งฉางของอาณาจักรเริ่มเต็มแล้ว',
+      'เยี่ยมมาก! พระราชาทรงพยักหน้าอย่างพอพระทัย',
+      'มันฝรั่งทองคำหนึ่งหัว เพื่ออาณาจักรสปัด!',
+      'ตัวตุ๋นพลาดแล้ว ฝีมือเจ้าไม่ธรรมดาเลย!',
+      'เจ้าหญิงส่งเสียงเชียร์จากข้างสนาม ✨'
     ];
 
     function ensureAudio() {
@@ -355,84 +299,130 @@
       oscillator.stop(audioCtx.currentTime + duration);
     }
 
-    function randomPotatoPosition() {
-      const padding = 40;
-      const marginX = arena.clientWidth - 100;
-      const marginY = arena.clientHeight - 100;
-      const x = padding + Math.random() * Math.max(0, marginX - padding);
-      const y = padding + Math.random() * Math.max(0, marginY - padding);
-      potato.style.left = `${x}px`;
-      potato.style.top = `${y}px`;
+    function advanceStory() {
+      storyIndex += 1;
+      if (storyIndex >= storyPages.length) {
+        story.hidden = true;
+        nextBtn.hidden = true;
+        startBtn.style.display = 'inline-block';
+        message.textContent = 'พร้อมแล้วกดเริ่ม เพื่อช่วยพระราชาเก็บผลผลิต!';
+        return;
+      }
+      const page = storyPages[storyIndex];
+      portrait.textContent = page.icon;
+      speaker.textContent = page.name;
+      storyText.textContent = page.text;
     }
 
-    function showPotato() {
-      potato.classList.add('visible');
-      randomPotatoPosition();
+    function randomTargetPosition(target) {
+      const padding = 8;
+      const maxX = Math.max(padding, arena.clientWidth - target.offsetWidth - padding);
+      const maxY = Math.max(padding, arena.clientHeight - target.offsetHeight - padding);
+      target.style.left = `${padding + Math.random() * (maxX - padding)}px`;
+      target.style.top = `${padding + Math.random() * (maxY - padding)}px`;
     }
 
-    function hidePotato() {
-      potato.classList.remove('visible');
-      potato.classList.remove('bonked');
+    function hideTargets() {
+      potato.classList.remove('visible', 'bonked');
+      thief.classList.remove('visible', 'bonked');
+    }
+
+    function showNextTarget() {
+      hideTargets();
+      const target = Math.random() < 0.28 ? thief : potato;
+      randomTargetPosition(target);
+      target.classList.add('visible');
     }
 
     function updateMood() {
-      if (score >= 18) moodEl.textContent = 'GOD';
-      else if (score >= 10) moodEl.textContent = 'WILD';
-      else if (score >= 5) moodEl.textContent = 'SPUDDY';
-      else moodEl.textContent = 'OKAY';
+      if (score >= 100) moodEl.textContent = 'ตำนาน!';
+      else if (score >= 30) moodEl.textContent = 'คึกคัก';
+      else if (score < 0) moodEl.textContent = 'แย่แล้ว';
+      else if (score >= 10) moodEl.textContent = 'เก่งมาก';
+      else if (score >= 1) moodEl.textContent = 'สู้ต่อ!';
+      else moodEl.textContent = 'พร้อม';
+    }
+
+    function updatePrincess() {
+      if (score >= 30 && !princessDanced) {
+        princessDanced = true;
+        princess.classList.add('visible', 'dancing');
+        message.textContent = 'ครบ 30 คะแนนแล้ว! เจ้าหญิงลูนาปรากฏตัวและโยกเยกเต้นฉลอง 💃';
+      }
+      if (score >= 100 && !princessBride) {
+        princessBride = true;
+        princess.classList.add('visible', 'dancing');
+        princessSprite.textContent = '👰‍♀️';
+        princessCaption.textContent = 'เจ้าสาวแสนสวย';
+        message.textContent = 'ครบ 100 คะแนน! เจ้าหญิงสวมชุดเจ้าสาวแสนสวย อาณาจักรจัดงานฉลองแล้ว! 💐';
+        beep(880, 0.18, 0.05, 'triangle');
+      }
     }
 
     function finishGame() {
       gameRunning = false;
       clearInterval(timer);
-      hidePotato();
+      hideTargets();
       startBtn.disabled = false;
-      startBtn.textContent = 'PLAY AGAIN, DUMBO';
-      const result = score >= 12 ? 'You are officially a potato wizard.' : 'You are definitely weird, and the potato knows it.';
-      message.textContent = `Time's up! You bonked ${score} potato${score === 1 ? '' : 'es'}. ${result}`;
-      moodEl.textContent = score >= 15 ? 'LEGEND' : 'WEIRD';
+      startBtn.textContent = 'เล่นอีกครั้ง';
+      const ending = score >= 100
+        ? 'เจ้าหญิงในชุดเจ้าสาวร่วมฉลอง และอาณาจักรมีเสบียงเหลือเฟือ!'
+        : score >= 30
+          ? 'เจ้าหญิงเต้นฉลอง ส่วนอาณาจักรรอดพ้นจากความหิวโหย!'
+          : 'พระราชาขอบคุณที่ช่วยกอบกู้ผลผลิตเท่าที่ทำได้!';
+      message.textContent = `หมดเวลา! ผลผลิตสุทธิ ${score} คะแนน — ${ending}`;
+      moodEl.textContent = score >= 100 ? 'ตำนาน!' : score >= 30 ? 'ผู้กล้า' : 'จบภารกิจ';
       beep(220, 0.18, 0.06, 'sawtooth');
-      setTimeout(() => beep(160, 0.24, 0.06, 'triangle'), 120);
+      setTimeout(() => beep(330, 0.24, 0.06, 'triangle'), 120);
     }
 
     function startGame() {
       ensureAudio();
       score = 0;
-      timeLeft = 15;
+      timeLeft = 60;
+      princessDanced = false;
+      princessBride = false;
+      princess.classList.remove('visible', 'dancing');
+      princessSprite.textContent = '👸';
+      princessCaption.textContent = 'เจ้าหญิง';
       scoreEl.textContent = score;
       timeEl.textContent = timeLeft;
-      moodEl.textContent = 'GO!!!';
+      moodEl.textContent = 'เริ่มแล้ว!';
       gameRunning = true;
       startBtn.disabled = true;
-      startBtn.textContent = 'BONKING...';
-      message.textContent = 'GO! BONK THE SPUD BEFORE IT GETS IDEAS!';
-      showPotato();
-
+      startBtn.textContent = 'กำลังเก็บเกี่ยว...';
+      message.textContent = 'ภารกิจเริ่ม! เก็บ 🥔 และหลบตัวตุ๋น 🦹!';
+      showNextTarget();
       clearInterval(timer);
       timer = setInterval(() => {
         timeLeft -= 1;
         timeEl.textContent = timeLeft;
-        if (timeLeft <= 0) {
-          finishGame();
-        }
+        if (timeLeft <= 0) finishGame();
       }, 1000);
     }
 
-    potato.addEventListener('click', () => {
-      if (!gameRunning) return;
-
-      score += 1;
+    function bonkTarget(target, isThief) {
+      if (!gameRunning || !target.classList.contains('visible')) return;
+      score += isThief ? -3 : 1;
       scoreEl.textContent = score;
       updateMood();
-      message.textContent = messages[Math.floor(Math.random() * messages.length)];
-      potato.classList.add('bonked');
-      beep(480 + score * 18, 0.08, 0.06, 'square');
+      target.classList.add('bonked');
+      if (isThief) {
+        message.textContent = 'โอ๊ย! กดโดนตัวตุ๋น ผลผลิตหายไป 3 คะแนน!';
+        beep(180, 0.12, 0.06, 'sawtooth');
+      } else {
+        message.textContent = messages[Math.floor(Math.random() * messages.length)];
+        beep(480 + Math.max(0, score) * 8, 0.08, 0.06, 'square');
+      }
+      updatePrincess();
       setTimeout(() => {
-        potato.classList.remove('bonked');
-        showPotato();
-      }, 90);
-    });
+        if (gameRunning) showNextTarget();
+      }, 110);
+    }
 
+    nextBtn.addEventListener('click', advanceStory);
+    potato.addEventListener('click', () => bonkTarget(potato, false));
+    thief.addEventListener('click', () => bonkTarget(thief, true));
     startBtn.addEventListener('click', startGame);
   </script>
 </body>
